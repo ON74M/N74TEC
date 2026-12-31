@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DARK Netflix | Linha do Tempo, Árvore Genealógica e Final Explicado</title>
+<meta name="description" content="Dark Netflix explicado: linha do tempo de Winden, máquina do tempo, Adam, Eva, Jonas, Martha, Sic Mundus, árvore genealógica e final.">
+<meta property="og:title" content="DARK: O Nó de Winden">
+<meta property="og:description" content="Viaje por 1888, 1953, 1986, 2019 e 2053. Quebre o ciclo.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TVSeries","name":"Dark","genre":"Ficção científica","numberOfSeasons":3}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050505;color:#eee;font-family:Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 50% 20%,#3a3200,transparent 45%),linear-gradient(#000,#111);z-index:-2}
+.fog{position:fixed;inset:0;background:radial-gradient(ellipse at 20% 80%,#ffffff22,transparent 50%),radial-gradient(ellipse at 80% 90%,#ffffff18,transparent 50%);animation:f 9s infinite alternate;pointer-events:none}
+@keyframes f{to{transform:translateX(40px);opacity:.5}}
+header{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px}
+h1{font-size:clamp(64px,16vw,160px);letter-spacing:.25em;margin:0;color:#f5c518;text-shadow:0 0 40px #f5c51866}
+h2{color:#f5c518;letter-spacing:.15em;text-transform:uppercase}
+section{max-width:1000px;margin:auto;padding:70px 20px}
+button,.btn{background:#f5c518;color:#000;border:0;padding:14px 22px;border-radius:99px;font-weight:800;cursor:pointer}
+.card{background:#ffffff0d;border:1px solid #ffffff22;border-radius:20px;padding:20px;backdrop-filter:blur(8px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+#year{font-size:72px;color:#f5c518;font-weight:900}
+input[type=range]{width:100%;accent-color:#f5c518;height:40px}
+.tag{display:inline-block;border:1px solid #f5c518;color:#f5c518;padding:4px 10px;border-radius:99px;margin:3px;font-size:12px}
+.world2{filter:invert(1) hue-rotate(180deg)}
+details{background:#ffffff0d;border-radius:16px;padding:16px;margin:10px 0}
+summary{cursor:pointer;font-weight:800;color:#f5c518}
+.dissolve{transition:2s;opacity:.08;filter:blur(6px)}
+footer{text-align:center;padding:50px;opacity:.7}
+</style>
+</head>
+<body>
+<div class="fog"></div>
+<header>
+<div>
+<p>⚠ SPOILER TOTAL • 3 TEMPORADAS • 26 EPISÓDIOS</p>
+<h1>DARK</h1>
+<p>O começo é o fim. E o fim é o começo.</p>
+<p>Winden • Caverna • Usina Nuclear • 33 Anos</p>
+<button onclick="document.getElementById('tempo').scrollIntoView({behavior:'smooth'})">ENTRAR NA CAVERNA ↓</button>
+</div>
+</header>
+
+<main>
+<section id="tempo">
+<h2>1. Linha do Tempo</h2>
+<p>Arraste. Você está viajando no tempo.</p>
+<div class="card">
+<div id="year">2019</div>
+<h3 id="ytitle">Mikkel desaparece</h3>
+<p id="ytext">Jonas entra na caverna. O pai dele é o menino sumido.</p>
+<input type="range" min="0" max="6" value="4" oninput="travel(this.value)">
+<div><span class="tag">1888</span><span class="tag">1921</span><span class="tag">1953</span><span class="tag">1986</span><span class="tag">2019</span><span class="tag">2020</span><span class="tag">2053</span></div>
+</div>
+</section>
+
+<section>
+<h2>2. As Máquinas do Tempo</h2>
+<div class="grid">
+<article class="card"><h3>🕳 Caverna</h3><p>Portal natural sob a usina.</p><p><b>Regra:</b> 33 anos pra frente ou pra trás.</p></article>
+<article class="card"><h3>📦 Máquina Tannhaus</h3><p>Caixa, celular, césio-137.</p><p><b>Uso:</b> abrir e fechar o portal.</p></article>
+<article class="card"><h3>🟡 Esfera Dourada</h3><p>Tecnologia do Mundo 2.</p><p><b>Uso:</b> viajar entre mundos.</p></article>
+<article class="card"><h3>⚫ Partícula de Deus</h3><p>Matéria negra da usina.</p><p><b>Uso:</b> portal instável, apocalipse.</p></article>
+</div>
+</section>
+
+<section>
+<h2>3. Personagens-Chave</h2>
+<div class="grid" id="chars"></div>
+</section>
+
+<section>
+<h2>4. Episódios que Mudam Tudo</h2>
+<details><summary>S01E01 • Segredos</summary><p>Mikkel some na caverna. Começa o ciclo.</p></details>
+<details><summary>S01E10 • Alfa e Ômega</summary><p>Jonas vai parar em 2053.</p></details>
+<details><summary>S02E06 • Um Ciclo Infinito</summary><p>Jonas tenta salvar o pai. Ele causa a morte dele.</p></details>
+<details><summary>S02E08 • Fim e Começo</summary><p>Martha morre. Outra Martha aparece.</p></details>
+<details><summary>S03E07 • Entre o Tempo</summary><p>100 anos explicados em 1 episódio.</p></details>
+<details><summary>S03E08 • O Paraíso</summary><p>Jonas e Martha apagam os dois mundos.</p></details>
+</section>
+
+<section>
+<h2>5. Os Dois Mundos</h2>
+<div class="card" id="world">
+<h3 id="wtitle">Mundo 1 • Jonas vive, Martha morre</h3>
+<p id="wtext">Adam quer destruir o ciclo.</p>
+<button onclick="toggleWorld()">INVERTER O MUNDO ⇄</button>
+</div>
+</section>
+
+<section>
+<h2>6. Quebre o Nó</h2>
+<div class="card" id="final">
+<p>Tannhaus perdeu filho, nora e neta. Criou a máquina. Criou dois mundos.</p>
+<p><b>Única saída:</b> impedir o acidente no mundo original.</p>
+<button onclick="breakCycle()">PARAR O CARRO NA PONTE</button>
+<p id="end"></p>
+</div>
+</section>
+</main>
+<footer>Sic Mundus Creatus Est • Winden, 1888—2053</footer>
+
+<script>
+const T=[
+[1888,"Sic Mundus nasce","Jonas preso no passado. Adam começa o plano."],
+[1921,"Guerra dos mundos","Adam x Eva. Jonas e Martha velhos se enfrentam."],
+[1953,"Helge sequestrado","Ulrich volta e ataca Helge criança. Egon investiga."],
+[1986,"Mikkel vira Michael","Claudia acha a máquina. Usina esconde o acidente."],
+[2019,"Mikkel desaparece","Jonas entra na caverna. O pai dele é o menino sumido."],
+[2020,"Apocalipse • 27/06","Usina explode. Portal abre. Martha morre."],
+[2053,"Mundo destruído","Jonas adulto. Partícula de Deus. Sem futuro."]];
+function travel(i){year.textContent=T[i][0];ytitle.textContent=T[i][1];ytext.textContent=T[i][2]}
+const C=[["Jonas","Vira Adam","Filho de Mikkel"],["Martha","Vira Eva","Tia de Jonas"],["Claudia","A única que entendeu","Mãe de Regina"],["Noah","Sequestrador","Pai de Charlotte"],["Ulrich","Policial","Pai de Mikkel"],["Mikkel","Vira Michael","Pai de Jonas"],["Charlotte","Chefe de polícia","Filha da própria filha"],["A Origem","Filho de Jonas+Martha","Pai de Tronte"],["Tannhaus","Relojoeiro","Criou os 2 mundos"]];
+chars.innerHTML=C.map(c=>`<article class="card"><h3>${c[0]}</h3><p><b>${c[1]}</b></p><p>${c[2]}</p></article>`).join("");
+let w=1;
+function toggleWorld(){w=w==1?2:1;document.body.classList.toggle("world2");
+wtitle.textContent=w==1?"Mundo 1 • Jonas vive, Martha morre":"Mundo 2 • Martha vive, Jonas morre";
+wtext.textContent=w==1?"Adam quer destruir o ciclo.":"Eva quer manter o ciclo, pelo filho."}
+function breakCycle(){final.classList.add("dissolve");
+setTimeout(()=>{final.classList.remove("dissolve");
+end.innerHTML="<b>Acidente evitado.</b><br>Jonas e Martha se dissolvem.<br>Sobra o mundo original.<br><br>Hannah: <i>Se for menino, vou chamar de Jonas.</i>"},1800)}
+</script>
+</body>
+</html>
