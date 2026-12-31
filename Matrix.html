@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matrix Explicado | Linha do Tempo, Arquiteto, Smith e Final</title>
+<meta name="description" content="Matrix e continuações explicados: Neo, Trinity, Morpheus, Agente Smith, Arquiteto, Oráculo, Reloaded, Revolutions e Resurrections.">
+<meta property="og:title" content="MATRIX: Acorde">
+<meta property="og:description" content="Pílula vermelha ou azul? Viaje pela saga completa.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MovieSeries","name":"The Matrix"}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#c8ffd0;font-family:Consolas,monospace;overflow-x:hidden}
+canvas{position:fixed;inset:0;z-index:-1;opacity:.35}
+header{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px}
+h1{font-size:clamp(56px,14vw,150px);letter-spacing:.2em;margin:10px;color:#00ff41;text-shadow:0 0 40px #00ff41}
+h2{color:#00ff41;letter-spacing:.15em;text-transform:uppercase}
+section{max-width:1000px;margin:auto;padding:70px 20px}
+button{border:0;padding:14px 22px;border-radius:99px;font-weight:900;cursor:pointer;margin:6px}
+.red{background:#e50914;color:#fff}.blue{background:#2563eb;color:#fff}.green{background:#00ff41;color:#000}
+.card{background:#001a08cc;border:1px solid #00ff4155;border-radius:20px;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+#year{font-size:64px;color:#00ff41;font-weight:900}
+input[type=range]{width:100%;accent-color:#00ff41;height:40px}
+.tag{display:inline-block;border:1px solid #00ff41;color:#00ff41;padding:4px 10px;border-radius:99px;margin:3px;font-size:12px}
+details{background:#001a08cc;border:1px solid #00ff4133;border-radius:16px;padding:16px;margin:10px 0}
+summary{cursor:pointer;font-weight:900;color:#00ff41}
+.real{filter:hue-rotate(90deg) saturate(.6)}
+.blink{animation:b 1s infinite}@keyframes b{50%{opacity:0}}
+footer{text-align:center;padding:50px;opacity:.7}
+</style>
+</head>
+<body>
+<canvas id="rain"></canvas>
+<header><div>
+<p>Wake up, Neo...<span class="blink">_</span></p>
+<h1>MATRIX</h1>
+<p>A Matrix tem você. Siga o coelho branco.</p>
+<button class="blue" onclick="alert('Você acordou na sua cama. Fim da história.')">🔵 PÍLULA AZUL</button>
+<button class="red" onclick="document.getElementById('tempo').scrollIntoView({behavior:'smooth'})">🔴 PÍLULA VERMELHA</button>
+</div></header>
+
+<main>
+<section id="tempo"><h2>1. Linha do Tempo</h2><p>Arraste. Você está atravessando a saga.</p>
+<div class="card"><div id="year">1999</div><h3 id="ytitle">Matrix</h3><p id="ytext">Neo acorda. Morpheus mostra a verdade: humanos são baterias.</p>
+<input type="range" min="0" max="5" value="0" oninput="travel(this.value)">
+<div><span class="tag">Origem</span><span class="tag">1999</span><span class="tag">Reloaded</span><span class="tag">Revolutions</span><span class="tag">Animatrix</span><span class="tag">2021</span></div>
+</div></section>
+
+<section><h2>2. Tecnologias</h2><div class="grid">
+<article class="card"><h3>🟢 Matrix</h3><p>Simulação. Prisão mental.</p><p><b>Regra:</b> mente morre, corpo morre.</p></article>
+<article class="card"><h3>☎ Telefone Fixo</h3><p>Hardline. Saída da simulação.</p><p><b>Perigo:</b> Smith rastreia a ligação.</p></article>
+<article class
