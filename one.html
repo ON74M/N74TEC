@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Piece Explicado Ultra | Linha do Tempo, Yonkou e Final</title>
+<meta name="description" content="One Piece completo: Luffy Gear 5, Chapéus de Palha, Yonkou, Shichibukai, Século Perdido, Joy Boy, Laugh Tale e One Piece.">
+<meta property="og:title" content="ONE PIECE: Ultramaster Blaster">
+<meta property="og:description" content="East Blue até Egghead e Elbaph. Navegue pela Grand Line.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TVSeries","name":"One Piece","numberOfSeasons":21}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#02101f;color:#e0f2fe;font-family:Arial,sans-serif;overflow-x:hidden}
+#sea{position:fixed;inset:0;z-index:-1;opacity:.5;width:100%;height:100%}
+#bar{position:fixed;top:0;left:0;height:5px;background:#f5c518;width:0;z-index:9}
+header{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px}
+h1{font-size:clamp(48px,13vw,140px);letter-spacing:.08em;margin:8px;color:#fff;text-shadow:0 0 35px #0ea5e9,0 6px 0 #dc2626}
+h2{color:#f5c518;text-transform:uppercase;letter-spacing:.14em}
+section{max-width:1050px;margin:auto;padding:64px 20px}
+button{border:0;padding:14px 20px;border-radius:99px;font-weight:900;cursor:pointer;margin:6px}
+.gold{background:#f5c518;color:#000}.red{background:#dc2626;color:#fff}.blue{background:#0284c7;color:#fff}
+.card{background:rgba(2,32,54,.88);border:1px solid rgba(56,189,248,.35);border-radius:20px;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+#arc{font-size:clamp(34px,7vw,64px);color:#f5c518;font-weight:900;line-height:1}
+input[type=range]{width:100%;accent-color:#f5c518;height:44px}
+details{background:rgba(2,32,54,.88);border:1px solid rgba(56,189,248,.25);border-radius:16px;padding:16px;margin:10px 0}
+summary{cursor:pointer;font-weight:900;color:#f5c518}
+.gear5{filter:invert(1) hue-rotate(180deg)}
+footer{text-align:center;padding:50px;opacity:.8}
+</style>
+</head>
+<body>
+<div id="bar"></div><canvas id="sea"></canvas>
+<header><div>
+<p>🏴‍☠️ Eu vou ser o Rei dos Piratas!</p>
+<h1>ONE PIECE</h1>
+<p>East Blue • Grand Line • Novo Mundo • Laugh Tale</p>
+<button class="red" id="btnStart">ZARPAR COM O SUNNY ↓</button>
+<button class="gold" id="btnGear">ATIVAR GEAR 5</button>
+<p id="gearText"></p>
+</div></header>
+
+<main>
+<section id="tempo"><h2>1. Linha do Tempo, os Arcos</h2><p>Arraste. Você está navegando.</p>
+<div class="card"><div id="arc">East Blue</div><h3 id="atitle">Nasce os Chapéus de Palha</h3><p id="atext"></p>
+<input id="slider" type="range" min="0" max="7" step="1" value="0">
+<p>East Blue • Alabasta • Enies Lobby • Marineford • Dressrosa • Wano • Egghead • Elbaph</p></div></section>
+
+<section><h2>2. Poderes</h2><div class="grid" id="powers"></div></section>
+<section><h2>3. Chapéus de Palha</h2><div class="grid" id="crew"></div></section>
+<section><h2>4. Yonkou e Lendas</h2><div class="grid" id="yonkou"></div></section>
+<section><h2>5. Mistérios Chave</h2><div id="mystery"></div></section>
+
+<section><h2>6. Quiz: Qual Chapéu de Palha você é?</h2><div class="card">
+<p>Na batalha final, você...</p>
+<button class="blue quiz" data-q="luffy">Vou pra cima sem pensar</button>
+<button class="blue quiz" data-q="zoro">Treino até cair</button>
+<button class="blue quiz" data-q="nami">Faço o plano e cobro</button>
+<button class="blue quiz" data-q="sanji">Protejo todo mundo</button>
+<p id="quizResult"></p></div></section>
+
+<section><h2>7. O One Piece</h2><div class="card">
+<p>Roger riu em Laugh Tale. Joy Boy deixou algo lá há 800 anos.</p>
+<p>Não é só ouro. É a verdade do Século Perdido.</p>
+<button class="gold" id="btnTreasure">ABRIR O TESOURO</button>
+<p id="treasure"></p></div></section>
+</main>
+<footer>Wealth, fame, power... • Eiichiro Oda</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var T=[
+["East Blue","Nasce os Chapéus de Palha","Luffy, Zoro, Nami, Usopp, Sanji. Arlong cai."],
+["Alabasta","Crocodile, Shichibukai","Vivi, Poneglyph, Pluton citado. Robin entra."],
+["Enies Lobby","Quero viver!","Robin resgatada. Gear 2 e 3. Governo Mundial desafiado."],
+["Marineford","Ace morre","Barba Branca morre. Era muda. Luffy quebra."],
+["Dressrosa","Doflamingo cai","Gear 4. Grande Frota nasce. Law aliado."],
+["Wano","Kaido e Big Mom caem","Gear 5, Joy Boy volta. Luffy vira Yonkou."],
+["Egghead","Vegapunk revela","Século Perdido, mundo afundando, Gorosei."],
+["Elbaph","Terra dos gigantes","Shanks, Loki, árvore do mundo. Reta final."]];
+function travel(i){$("arc").textContent=T[i][0];$("atitle").textContent=T[i][1];$("atext").textContent=T[i][2]}
+$("slider").addEventListener("input",function(){travel(Number(this.value))});travel(0);
+
+function cards(id,arr){$(id).innerHTML=arr.map(function(a){
+return '<article class="card"><h3>'+a[0]+'</h3><p><b>'+a[1]+'</b></p><p>'+a[2]+'</p></article>'}).join("")}
+
+cards("powers",[
+["Akuma no Mi","Fruta do Diabo","Poder absurdo, perde o nado"],
+["Haki da Observação","Prever","Ver o futuro por segundos"],
+["Haki do Armamento","Endurecer","Acertar Logia"],
+["Haki do Rei","Dominar","1 em 1 milhão. Luffy, Shanks, Roger"],
+["Gear 5","Nika, Deus do Sol","Liberdade total, cartoon vivo"],
+["Despertar","Fruta evolui","Doflamingo, Katakuri, Luffy"]]);
+
+cards("crew",[
+["Luffy","Capitão, Gear 5","Sonho: Rei dos Piratas"],
+["Zoro","Espadachim","Sonho: maior do mundo"],
+["Nami","Navegadora","Sonho: mapa do mundo"],
+["Usopp","Atirador","Sonho: bravo guerreiro"],
+["Sanji","Cozinheiro","Sonho: All Blue"],
+["Chopper","Médico","Sonho: curar tudo"],
+["Robin","Arqueóloga","Sonho: Rio Poneglyph"],
+["Franky","Carpinteiro","Sonho: navio dos sonhos"],
+["Brook","Músico","Sonho: rever Laboon"],
+["Jinbe","Timoneiro","Sonho: paz entre raças"]]);
+
+cards("yonkou",[
+["Shanks","Ruivo","Apostou o braço na nova era"],
+["Barba Negra","Teach","2 frutas, trevas + terremoto"],
+["Buggy","O Palhaço","Yonkou por acidente"],
+["Luffy","Chapéu de Palha","Yonkou pós-Wano"],
+["Roger","Rei dos Piratas","Achou o One Piece, riu"],
+["Imu","Trono Vazio","Manda no mundo nas sombras"]]);
+
+var M=[["Século Perdido","100 anos apagados pelo Governo. Joy Boy perdeu a guerra."],
+["Poneglyphs","4 vermelhos levam a Laugh Tale. Robin é a única que lê."],
+["Armas Ancestrais","Pluton navio, Poseidon sereia, Uranus céu."],
+["D. no nome","Inimigos naturais dos deuses. Roger, Luffy, Law, Teach."],
+["O que é o One Piece?","Tesouro físico + verdade. Roger chegou cedo demais."]];
+$("mystery").innerHTML=M.map(function(a){return '<details><summary>'+a[0]+'</summary><p>'+a[1]+'</p></details>'}).join("");
+
+$("btnStart").onclick=function(){$("tempo").scrollIntoView({behavior:"smooth"})};
+$("btnGear").onclick=function(){document.body.classList.toggle("gear5");
+$("gearText").textContent="Tambores da Libertação tocando. Nika acordou."};
+$("btnTreasure").onclick=function(){$("treasure").innerHTML="<b>Ainda não, nakama.</b><br>Oda guarda o final. Mas Laugh Tale vai fazer o mundo rir e chorar."};
+
+var q=document.querySelectorAll(".quiz");
+for(var i=0;i<q.length;i++){q[i].onclick=function(){
+var r={luffy:"Você é LUFFY. Liberdade acima de tudo.",zoro:"Você é ZORO. Nada aconteceu.",nami:"Você é NAMI. Cérebro da tripulação.",sanji:"Você é SANJI. Coração e perna quente."};
+$("quizResult").textContent=r[this.getAttribute("data-q")]}};
+
+var c=$("sea"),x=c.getContext("2d"),drops=[];
+function resize(){c.width=innerWidth;c.height=innerHeight;drops=[];
+for(var i=0;i<160;i++)drops.push({x:Math.random()*c.width,y:Math.random()*c.height,s:Math.random()*2+.5,v:Math.random()*1.2+.3})}
+resize();addEventListener("resize",resize);
+setInterval(function(){x.fillStyle="rgba(2,16,31,.25)";x.fillRect(0,0,c.width,c.height);x.fillStyle="#7dd3fc";
+for(var i=0;i<drops.length;i++){var d=drops[i];x.beginPath();x.arc(d.x,d.y,d.s,0,7);x.fill();
+d.y-=d.v;if(d.y<0){d.y=c.height;d.x=Math.random()*c.width}}},40);
+
+addEventListener("scroll",function(){var h=document.documentElement;
+$("bar").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"});
+})();
+</script>
+</body>
+</html>
