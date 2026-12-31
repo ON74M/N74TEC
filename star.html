@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Star Trek Explicado | Linha do Tempo, USS Enterprise e Todas as Séries</title>
+<meta name="description" content="Star Trek completo: Kirk, Picard, Spock, Enterprise, Borg, Klingons, linha do tempo, séries, filmes e final explicado.">
+<meta property="og:title" content="STAR TREK: A Fronteira Final">
+<meta property="og:description" content="Dobre espacial. Viaje por 2151 até o século 32.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TVSeries","name":"Star Trek"}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#dbeafe;font-family:Arial,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;z-index:-1}
+header{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px}
+h1{font-size:clamp(52px,13vw,140px);letter-spacing:.18em;margin:10px;color:#f5c518;text-shadow:0 0 40px #2563eb}
+h2{color:#f5c518;letter-spacing:.15em;text-transform:uppercase}
+section{max-width:1000px;margin:auto;padding:70px 20px}
+button{background:#f5c518;color:#000;border:0;padding:14px 22px;border-radius:99px;font-weight:900;cursor:pointer;margin:6px}
+.card{background:#0b1226cc;border:1px solid #3b82f655;border-radius:20px;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+#year{font-size:64px;color:#f5c518;font-weight:900}
+input[type=range]{width:100%;accent-color:#f5c518;height:40px}
+.tag{display:inline-block;border:1px solid #f5c518;color:#f5c518;padding:4px 10px;border-radius:99px;margin:3px;font-size:12px}
+details{background:#0b1226cc;border:1px solid #3b82f633;border-radius:16px;padding:16px;margin:10px 0}
+summary{cursor:pointer;font-weight:900;color:#f5c518}
+.borg{filter:hue-rotate(70deg) saturate(1.4)}
+footer{text-align:center;padding:50px;opacity:.7}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<header><div>
+<p>🖖 Vida longa e próspera</p>
+<h1>STAR TREK</h1>
+<p>Espaço: a fronteira final.</p>
+<p>USS Enterprise • Federação • Dobra 9</p>
+<button onclick="document.getElementById('tempo').scrollIntoView({behavior:'smooth'})">ENGATAR DOBRA ↓</button>
+</div></header>
+
+<main>
+<section id="tempo"><h2>1. Linha do Tempo</h2><p>Arraste. Você está viajando pelos séculos.</p>
+<div class="card"><div id="year">2266</div><h3 id="ytitle">Série Clássica • Kirk</h3><p id="ytext">Enterprise NCC-1701. Missão de 5 anos. Spock, McCoy e Kirk.</p>
+<input type="range" min="0" max="6" value="1" oninput="travel(this.value)">
+<div><span class="tag">2151 Enterprise</span><span class="tag">2266 Clássica</span><span class="tag">2364 Nova Geração</span><span class="tag">2371 Voyager</span><span class="tag">2373 DS9 Guerra</span><span class="tag">2399 Picard</span><span class="tag">3188 Discovery</span></div>
+</div></section>
+
+<section><h2>2. Tecnologias</h2><div class="grid">
+<article class="card"><h3>🚀 Dobra Espacial</h3><p>Mais rápido que a luz.</p><p><b>Motor:</b> matéria + antimatéria.</p></article>
+<article class="card"><h3>✨ Teletransporte</h3><p>Beam me up, Scotty.</p><p><b>Risco:</b> padrão se perder.</p></article>
+<article class="card"><h3>🛡 Escudos / Phaser</h3><p>Defesa e arma da Federação.</p><p><b>Modo:</b> atordoar ou matar.</p></article>
+<article class="card"><h3>🖖 Diretriz Primária</h3><p>Não interferir em civilização primitiva.</p><p><b>Regra:</b> Kirk quebra sempre.</p></article>
+</div></section>
+
+<section><h2>3. Capitães e Lendas</h2><div class="grid" id="chars"></div></section>
+
+<section><h2>4. Episódios / Filmes Chave</h2>
+<details><summary>Clássica • Cidade à Beira da Eternidade</summary><p>Kirk deixa Edith morrer pra salvar o futuro.</p></details>
+<details><summary>Filme II • A Ira de Khan</summary><p>Spock se sacrifica. O bem de muitos supera o de um.</p></details>
+<details><summary>Nova Geração • O Melhor de Dois Mundos</summary><p>Picard vira Locutus dos Borg.</p></details>
+<details><summary>DS9 • Guerra Dominion</summary><p>Federação quase perde. Sisko vira lenda.</p></details>
+<details><summary>Voyager • Fim de Jogo</summary><p>Janeway volta no tempo pra trazer a tripulação pra casa.</p></details>
+<details><summary>Picard S03 • A Última Geração</summary><p>Tripulação clássica da Nova Geração reunida. Borg de novo.</p></details>
+</section>
+
+<section><h2>5. Federação x Borg</h2><div class="card">
+<h3 id="wtitle">Federação • Explorar, não conquistar</h3>
+<p id="wtext">Diversidade, ciência, diplomacia.</p>
+<button onclick="toggleWorld()">SER ASSIMILADO ⇄</button>
+</div></section>
+
+<section><h2>6. Teste Kobayashi Maru</h2><div class="card">
+<p>Teste impossível. Você vai perder a nave ou a tripulação.</p>
+<p>Kirk foi o único a vencer. Ele reprogramou o teste.</p>
+<button onclick="choose(0)">SEGUIR AS REGRAS</button>
+<button onclick="choose(1)">REPROGRAMAR O TESTE</button>
+<p id="end"></p>
+</div></section>
+</main>
+<footer>Live Long and Prosper 🖖 • Federação Unida dos Planetas</footer>
+
+<script>
+const c=document.getElementById('stars'),x=c.getContext('2d');let W,H,S=[];
+function resize(){W=c.width=innerWidth;H=c.height=innerHeight;S=Array.from({length:220},()=>({x:Math.random()*W,y:Math.random()*H,s:Math.random()*2+ .3,v:Math.random()*1.5+.2}))}
+resize();addEventListener('resize',resize);
+setInterval(()=>{x.fillStyle='#000';x.fillRect(0,0,W,H);x.fillStyle='#fff';
+S.forEach(s=>{x.fillRect(s.x,s.y,s.s,s.s);s.x-=s.v;if(s.x<0){s.x=W;s.y=Math.random()*H}})},30);
+
+const T=[
+[2151,"Enterprise • Archer","Primeira nave dobra 5. Humanos aprendem a explorar."],
+[2266,"Série Clássica • Kirk","Enterprise NCC-1701. Missão de 5 anos. Spock, McCoy e Kirk."],
+[2364,"Nova Geração • Picard","Enterprise-D. Diplomacia, Borg, Q julga a humanidade."],
+[2371,"Voyager • Janeway","Presa a 70 mil anos-luz de casa. 7 anos pra voltar."],
+[2373,"DS9 • Sisko","Estação espacial. Guerra contra o Dominion."],
+[2399,"Picard","Picard velho, sintéticos, Borg, última missão."],
+[3188,"Discovery • Burnham","Federação quase acabou. A Queima destruiu a dobra."]];
+function travel(i){year.textContent=T[i][0];ytitle.textContent=T[i][1];ytext.textContent=T[i][2]}
+
+const C=[["Kirk","Capitão Clássico","Age primeiro, pensa depois"],["Spock","Vulcano/Humano","Lógica x emoção"],["Picard","Capitão Diplomata","Make it so"],["Data","Androide","Quer ser humano"],["Janeway","Capitã Voyager","Não abandona ninguém"],["Sisko","Capitão DS9","Emissário dos Profetas"],["Seven of Nine","Ex-Borg","Recuperou a humanidade"],["Q","Ser onipotente","Testa a humanidade"],["Khan","Vilão","Inteligência sem compaixão"]];
+chars.innerHTML=C.map(c=>`<article class="card"><h3>${c[0]}</h3><p><b>${c[1]}</b></p><p>${c[2]}</p></article>`).join("");
+
+let w=1;function toggleWorld(){w=w==1?2:1;document.body.classList.toggle('borg');
+wtitle.textContent=w==1?"Federação • Explorar, não conquistar":"Borg • Resistir é inútil";
+wtext.textContent=w==1?"Diversidade, ciência, diplomacia.":"Você será assimilado. Sua individualidade acabou."}
+
+function choose(n){end.innerHTML=n?
+"<b>Você fez igual ao Kirk.</b><br>Eu não acredito em cenário sem vitória.":
+"<b>Você perdeu, como todo mundo.</b><br>O teste não é pra vencer. É pra mostrar quem você é na derrota."}
+</script>
+</body>
+</html>
