@@ -3,50 +3,107 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Matrix Explicado | Linha do Tempo, Arquiteto, Smith e Final</title>
-<meta name="description" content="Matrix e continuações explicados: Neo, Trinity, Morpheus, Agente Smith, Arquiteto, Oráculo, Reloaded, Revolutions e Resurrections.">
-<meta property="og:title" content="MATRIX: Acorde">
-<meta property="og:description" content="Pílula vermelha ou azul? Viaje pela saga completa.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MovieSeries","name":"The Matrix"}</script>
+<title>Matrix Explicado Ultra | Linha do Tempo e Final</title>
+<meta name="description" content="Matrix, Reloaded, Revolutions e Resurrections explicados. Neo, Trinity, Smith, Arquiteto e Oráculo.">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#000;color:#c8ffd0;font-family:Consolas,monospace;overflow-x:hidden}
-canvas{position:fixed;inset:0;z-index:-1;opacity:.35}
+*{box-sizing:border-box}body{margin:0;background:#000;color:#c8ffd0;font-family:Consolas,monospace}
+#rain{position:fixed;inset:0;z-index:-1;opacity:.35;width:100%;height:100%}
 header{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px}
-h1{font-size:clamp(56px,14vw,150px);letter-spacing:.2em;margin:10px;color:#00ff41;text-shadow:0 0 40px #00ff41}
-h2{color:#00ff41;letter-spacing:.15em;text-transform:uppercase}
-section{max-width:1000px;margin:auto;padding:70px 20px}
-button{border:0;padding:14px 22px;border-radius:99px;font-weight:900;cursor:pointer;margin:6px}
+h1{font-size:clamp(54px,14vw,140px);letter-spacing:.18em;margin:10px;color:#00ff41;text-shadow:0 0 40px #00ff41}
+h2{color:#00ff41;text-transform:uppercase;letter-spacing:.15em}
+section{max-width:1000px;margin:auto;padding:64px 20px}
+button{border:0;padding:14px 20px;border-radius:99px;font-weight:900;cursor:pointer;margin:6px}
 .red{background:#e50914;color:#fff}.blue{background:#2563eb;color:#fff}.green{background:#00ff41;color:#000}
-.card{background:#001a08cc;border:1px solid #00ff4155;border-radius:20px;padding:20px}
+.card{background:rgba(0,26,8,.85);border:1px solid rgba(0,255,65,.35);border-radius:20px;padding:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 #year{font-size:64px;color:#00ff41;font-weight:900}
-input[type=range]{width:100%;accent-color:#00ff41;height:40px}
-.tag{display:inline-block;border:1px solid #00ff41;color:#00ff41;padding:4px 10px;border-radius:99px;margin:3px;font-size:12px}
-details{background:#001a08cc;border:1px solid #00ff4133;border-radius:16px;padding:16px;margin:10px 0}
+input[type=range]{width:100%;accent-color:#00ff41;height:44px}
+details{background:rgba(0,26,8,.85);border:1px solid rgba(0,255,65,.2);border-radius:16px;padding:16px;margin:10px 0}
 summary{cursor:pointer;font-weight:900;color:#00ff41}
-.real{filter:hue-rotate(90deg) saturate(.6)}
-.blink{animation:b 1s infinite}@keyframes b{50%{opacity:0}}
+#bar{position:fixed;top:0;left:0;height:4px;background:#00ff41;width:0;z-index:9}
 footer{text-align:center;padding:50px;opacity:.7}
 </style>
 </head>
 <body>
-<canvas id="rain"></canvas>
+<div id="bar"></div><canvas id="rain"></canvas>
 <header><div>
-<p>Wake up, Neo...<span class="blink">_</span></p>
-<h1>MATRIX</h1>
-<p>A Matrix tem você. Siga o coelho branco.</p>
-<button class="blue" onclick="alert('Você acordou na sua cama. Fim da história.')">🔵 PÍLULA AZUL</button>
-<button class="red" onclick="document.getElementById('tempo').scrollIntoView({behavior:'smooth'})">🔴 PÍLULA VERMELHA</button>
+<p id="type">Wake up, Neo...</p><h1>MATRIX</h1>
+<p>Siga o coelho branco. Toc toc.</p>
+<button class="blue" id="btnBlue">PILULA AZUL</button>
+<button class="red" id="btnRed">PILULA VERMELHA</button>
+<p id="pill"></p>
 </div></header>
-
 <main>
-<section id="tempo"><h2>1. Linha do Tempo</h2><p>Arraste. Você está atravessando a saga.</p>
-<div class="card"><div id="year">1999</div><h3 id="ytitle">Matrix</h3><p id="ytext">Neo acorda. Morpheus mostra a verdade: humanos são baterias.</p>
-<input type="range" min="0" max="5" value="0" oninput="travel(this.value)">
-<div><span class="tag">Origem</span><span class="tag">1999</span><span class="tag">Reloaded</span><span class="tag">Revolutions</span><span class="tag">Animatrix</span><span class="tag">2021</span></div>
-</div></section>
+<section id="tempo"><h2>1. Linha do Tempo</h2>
+<div class="card"><div id="year">1999</div><h3 id="ytitle">Matrix</h3><p id="ytext"></p>
+<input id="slider" type="range" min="0" max="5" step="1" value="1">
+<p>Origem • 1999 • Reloaded • Revolutions • Animatrix • 2021</p></div></section>
 
-<section><h2>2. Tecnologias</h2><div class="grid">
-<article class="card"><h3>🟢 Matrix</h3><p>Simulação. Prisão mental.</p><p><b>Regra:</b> mente morre, corpo morre.</p></article>
-<article class="card"><h3>☎ Telefone Fixo</h3><p>Hardline. Saída da simulação.</p><p><b>Perigo:</b> Smith rastreia a ligação.</p></article>
-<article class
+<section><h2>2. Tecnologias</h2><div class="grid" id="tech"></div></section>
+<section><h2>3. Personagens</h2><div class="grid" id="chars"></div></section>
+
+<section><h2>4. Cenas Chave</h2><div id="scenes"></div></section>
+
+<section><h2>5. Quiz: Quem e voce?</h2><div class="card">
+<p>Voce descobre que o mundo e falso. O que faz?</p>
+<button class="green quiz" data-q="neo">Quebro o sistema</button>
+<button class="green quiz" data-q="morpheus">Procuro o Escolhido</button>
+<button class="green quiz" data-q="smith">Apago todo mundo</button>
+<p id="quizResult"></p></div></section>
+
+<section><h2>6. Escolha do Arquiteto</h2><div class="card">
+<p>Direita: salva Zion, ciclo recomeca.<br>Esquerda: salva Trinity, Matrix pode quebrar.</p>
+<button class="blue" id="btnZion">SALVAR ZION</button>
+<button class="red" id="btnTrinity">SALVAR TRINITY</button>
+<p id="end"></p></div></section>
+</main>
+<footer>There is no spoon</footer>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var T=[
+["Origem","Guerra Homem x Maquina","Humanos escurecem o ceu. Maquinas usam humanos como bateria."],
+["1999","Matrix","Neo acorda. Morpheus mostra a verdade."],
+["2003","Reloaded","Arquiteto revela: Neo e a 6a versao."],
+["2003","Revolutions","Neo cego negocia paz. Smith e apagado."],
+["2003","Animatrix","01, cidade das maquinas. Como tudo comecou."],
+["2021","Resurrections","Neo preso de novo. Trinity e a chave."]];
+function travel(i){$("year").textContent=T[i][0];$("ytitle").textContent=T[i][1];$("ytext").textContent=T[i][2]}
+$("slider").addEventListener("input",function(){travel(Number(this.value))});travel(1);
+
+var tech=[["Matrix","Simulacao, prisao mental","Mente morre, corpo morre"],["Telefone","Saida hardline","Smith rastreia"],["Download","Kung Fu em 10s","Cadeira da Nebuchadnezzar"],["Sentinelas","Cacadoras","Mundo real"]];
+$("tech").innerHTML=tech.map(function(a){return '<article class="card"><h3>'+a[0]+'</h3><p>'+a[1]+'</p><p><b>'+a[2]+'</b></p></article>'}).join("");
+
+var C=[["Neo","O Escolhido","Anomalia"],["Trinity","A chave","Amor quebra o ciclo"],["Morpheus","Profeta","Fe sem prova"],["Smith","Agente, depois virus","Quer apagar tudo"],["Oraculo","Intuicao","Mae da Matrix"],["Arquiteto","Logica","Pai da Matrix"]];
+$("chars").innerHTML=C.map(function(a){return '<article class="card"><h3>'+a[0]+'</h3><p><b>'+a[1]+'</b></p><p>'+a[2]+'</p></article>'}).join("");
+
+var S=[["Pilula Vermelha","Neo acorda na capsula."],["Lobby e Balas","Neo morre, volta como Escolhido."],["100 Smiths","Smith virou virus."],["Arquiteto","Zion ja caiu 5 vezes."],["Chuva Final","Neo se sacrifica, paz com maquinas."],["Resurrections","Neo e Trinity voam juntos."]];
+$("scenes").innerHTML=S.map(function(a){return '<details><summary>'+a[0]+'</summary><p>'+a[1]+'</p></details>'}).join("");
+
+$("btnBlue").onclick=function(){$("pill").textContent="Voce acordou na cama. Fim."};
+$("btnRed").onclick=function(){$("tempo").scrollIntoView({behavior:"smooth"});ring()};
+$("btnZion").onclick=function(){$("end").innerHTML="<b>Igual aos 5 anteriores.</b> Ciclo continua."};
+$("btnTrinity").onclick=function(){$("end").innerHTML="<b>Igual ao Neo.</b> Amor, nao logica. Ciclo quebra."};
+
+var q=document.querySelectorAll(".quiz");
+for(var i=0;i<q.length;i++){q[i].onclick=function(){
+var r={neo:"Voce e NEO. Anomalia.",morpheus:"Voce e MORPHEUS. Fe absoluta.",smith:"Voce e SMITH. Perigo."};
+$("quizResult").textContent=r[this.getAttribute("data-q")]}}
+
+function ring(){try{var ctx=new(window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();
+o.frequency.value=1200;g.gain.value=.05;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.4)}catch(e){}}
+
+var c=$("rain"),x=c.getContext("2d"),drops=[];
+function resize(){c.width=innerWidth;c.height=innerHeight;drops=[];for(var i=0;i<c.width/18;i++)drops.push(Math.random()*40)}
+resize();addEventListener("resize",resize);
+setInterval(function(){x.fillStyle="rgba(0,0,0,.08)";x.fillRect(0,0,c.width,c.height);x.fillStyle="#00ff41";x.font="16px monospace";
+for(var i=0;i<drops.length;i++){x.fillText("01アイウエオ"[Math.floor(Math.random()*7)],i*18,drops[i]*18);
+drops[i]=drops[i]*18>c.height&&Math.random()>.975?0:drops[i]+1}},50);
+
+addEventListener("scroll",function(){var h=document.documentElement;
+$("bar").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"});
+})();
+</script>
+</body>
+</html>
